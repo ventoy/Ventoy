@@ -1,0 +1,9 @@
+
+SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_NAME}=="*Ventoy*", ENV{DM_UDEV_DISABLE_SUBSYSTEM_RULES_FLAG}="0"
+SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_NAME}=="*Ventoy*", ENV{DM_UDEV_DISABLE_DISK_RULES_FLAG}="0"
+SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_NAME}=="*Ventoy*", ENV{DM_UDEV_DISABLE_OTHER_RULES_FLAG}="0"
+SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_NAME}=="*Ventoy*", ACTION=="add|change", IMPORT{builtin}="blkid"
+SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_NAME}=="*ventoy*", ENV{DM_UDEV_DISABLE_SUBSYSTEM_RULES_FLAG}="0"
+SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_NAME}=="*ventoy*", ENV{DM_UDEV_DISABLE_DISK_RULES_FLAG}="0"
+SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_NAME}=="*ventoy*", ENV{DM_UDEV_DISABLE_OTHER_RULES_FLAG}="0"
+SUBSYSTEM=="block", KERNEL=="dm-[0-9]*", ENV{DM_NAME}=="*ventoy*", ACTION=="add|change", IMPORT{builtin}="blkid"

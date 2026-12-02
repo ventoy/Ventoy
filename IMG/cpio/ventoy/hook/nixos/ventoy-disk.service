@@ -1,0 +1,11 @@
+[Unit]
+Description=Ventoy Disk Setup
+After=systemd-udevd.service
+Before=initrd-root-device.target sysroot.mount
+ConditionPathIsDirectory=/ventoy
+WantedBy=initrd-root-device.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/ventoy/busybox/sh /ventoy/hook/nixos/ventoy-disk.sh
