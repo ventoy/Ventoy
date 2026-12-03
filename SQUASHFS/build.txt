@@ -2,6 +2,7 @@ Build 32&64 unsquashfs tool with gzip/xz/lzma/lz4/lzo/zstd format
 
 ======== zlib ===============
 yum install zlib zlib-static
+zypper install zlib-devel zlib-devel-static
 
 ======== liblzma ============
 github liblzma-master
