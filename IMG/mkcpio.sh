@@ -62,6 +62,9 @@ cp -a $VENTOY_PATH/VBLADE/vblade-master/vblade_64 tool/
 cp -a $VENTOY_PATH/LZIP/lunzip32 tool/
 cp -a $VENTOY_PATH/LZIP/lunzip64 tool/
 
+cp -a $VENTOY_PATH/ZSTD/zstdcat    tool/
+cp -a $VENTOY_PATH/ZSTD/zstdcat64  tool/
+
 cp -a $VENTOY_PATH/cryptsetup/veritysetup32 tool/
 cp -a $VENTOY_PATH/cryptsetup/veritysetup64 tool/
 
@@ -95,6 +98,8 @@ rm -f tool/vtoytool/00/vtoytool_m64e
 cp -a $VENTOY_PATH/VBLADE/vblade-master/vblade_aa64 tool/
 
 cp -a $VENTOY_PATH/LZIP/lunzipaa64 tool/
+
+cp -a $VENTOY_PATH/ZSTD/zstdcat64  tool/
 
 chmod -R 777 ./tool
 
