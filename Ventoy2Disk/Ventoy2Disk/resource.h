@@ -65,7 +65,7 @@
 #define IDC_STATIC_TIP_GPT              1104
 #define IDC_STATIC_TIP_SECURE_BOOT      1105
 #define IDC_STATIC_TIP_PART_CFG         1106
-#define IDC_STATIC_TIP_INSTALL          1201
+#define IDC_STATIC_TIP_INSTALL          1201 // Identificadores dos tooltips de ajuda (Install, Update e MBR/GPT)
 #define IDC_STATIC_TIP_UPDATE           1202
 #define IDC_STATIC_TIP_PARTSTYLE        1203
 #define ID_OPTION_SECUREBOOTSUPPORT     40001
