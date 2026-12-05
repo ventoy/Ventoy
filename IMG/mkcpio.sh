@@ -99,7 +99,7 @@ cp -a $VENTOY_PATH/VBLADE/vblade-master/vblade_aa64 tool/
 
 cp -a $VENTOY_PATH/LZIP/lunzipaa64 tool/
 
-cp -a $VENTOY_PATH/ZSTD/zstdcat64  tool/
+cp -a $VENTOY_PATH/ZSTD/zstdcataa64  tool/
 
 chmod -R 777 ./tool
 
