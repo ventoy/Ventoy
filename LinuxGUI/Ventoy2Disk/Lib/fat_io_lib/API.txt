@@ -10,7 +10,7 @@ void fl_attach_locks(void (*lock)(void), void (*unlock)(void))
 
   [Optional] File system thread safety locking functions.
   For thread safe operation, you should provide lock() and unlock() functions.
-  Note that locking primitive used must support recursive locking, i.e lock() called within an already ‘locked’ region.
+  Note that locking primitive used must support recursive locking, i.e lock() called within an already ï¿½lockedï¿½ region.
 
 int fl_attach_media(fn_diskio_read rd, fn_diskio_write wr)
 

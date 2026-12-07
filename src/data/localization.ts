@@ -1,0 +1,205 @@
+import type { AppLang } from '../types/ventoy';
+
+export const LATEST_VENTOY_VERSION = '1.1.05';
+
+export function detectBrowserLanguage(): AppLang {
+  if (typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('es')) {
+    return 'es';
+  }
+  return 'es'; // Default to Spanish for this Spanish prompt while allowing instant EN toggle
+}
+
+export const STRINGS: Record<AppLang, Record<string, string>> = {
+  es: {
+    appTitle: 'Ventoy 2026 by CroketWorld',
+    appUrl: 'https://croket.tech',
+    appSubtitle: 'Consola multiplataforma Windows & Linux (.NET 11)',
+
+    navConsole: 'Consola',
+    navCli: 'Comandos CLI',
+    navSource: 'Código .NET 11',
+    navRoadmap: 'Hoja de ruta',
+    restartConsole: 'Reiniciar consola',
+
+    sidebarHostTitle: 'Entorno simulado',
+    sidebarOsLabel: 'Sistema operativo',
+    sidebarLangLabel: 'Idioma del equipo',
+    sidebarDrivesTitle: 'Pendrives USB conectados',
+    sidebarAddDrive: 'Conectar USB',
+    sidebarNoDrives: 'Sin pendrives conectados',
+    sidebarToggleVentoy: 'Alternar Ventoy',
+    sidebarUnplug: 'Expulsar',
+    sidebarTip: 'Conecta un USB mientras estás en el Paso 1 de Instalar para probar "Refrescar lista", o deja 2+ USB con Ventoy para ver "Actualizar todos".',
+
+    mainMenuHeader: 'MENÚ PRINCIPAL',
+    optInstall: 'Instalar',
+    optUpdate: 'Actualizar',
+    optLanguage: 'Idioma',
+    optHelp: 'Ayuda',
+    optExit: 'Salir',
+    promptSelect: 'Selecciona una opción',
+    backOption: 'Volver atrás',
+    refreshList: 'Refrescar lista de pendrives',
+    invalidOption: 'Opción no válida. Inténtalo de nuevo.',
+    installedTag: 'instalado',
+    defaultTag: 'por defecto',
+
+    langHeader: 'SELECCIONAR IDIOMA',
+    langChanged: 'Idioma cambiado a Español.',
+
+    helpHeader: 'GUÍA DE USO Y COMANDOS CLI',
+    helpIntro: 'Ventoy 2026 by CroketWorld instala y actualiza Ventoy de forma segura en Windows y Linux delegando el particionado y cargador GRUB2 al motor nativo de Ventoy.',
+    helpInteractive: 'MODO INTERACTIVO: Ejecuta ventoy2026 sin parámetros para abrir el asistente paso a paso con barra de progreso a color y doble confirmación.',
+    helpCommandsTitle: 'COMANDOS DE LÍNEA DE ARGUMENTOS:',
+
+    updateHeader: 'ACTUALIZAR VENTOY',
+    updateHint: 'Selecciona el pendrive con Ventoy instalado que deseas actualizar:',
+    updateAll: 'Actualizar todos',
+    updateNone: 'No hay ningún pendrive con Ventoy instalado conectado.',
+    updateRunning: 'Actualizando Ventoy en',
+    updateSuccess: 'Actualización completada. Los archivos ISO existentes se han conservado intactos.',
+    updateAllSuccess: 'Todos los pendrives con Ventoy han sido actualizados correctamente.',
+
+    step1Header: 'INSTALAR VENTOY — PASO 1/7: SELECCIONAR PENDRIVE',
+    step2Header: 'INSTALAR VENTOY — PASO 2/7: TIPO DE PARTICIÓN',
+    step3Header: 'INSTALAR VENTOY — PASO 3/7: FORMATO DE DISCO',
+    step4Header: 'INSTALAR VENTOY — PASO 4/7: TAMAÑO DE CLUSTER',
+    step5Header: 'INSTALAR VENTOY — PASO 5/7: PRESERVAR ESPACIO AL FINAL DEL DISCO',
+    step6Header: 'INSTALAR VENTOY — PASO 6/7: ALINEACIÓN DE PARTICIÓN',
+    step7Header: 'INSTALAR VENTOY — PASO 7/7: RESUMEN Y CONFIRMACIÓN',
+
+    noDrivesFound: 'No se detectaron pendrives USB conectados.',
+    reservePrompt: '¿Preservar algo de espacio al final del disco? (Y/N) [N]',
+    reserveSizePrompt: 'Introduce el tamaño (ej. 1gb, 512mb) o escribe 0 para volver',
+    reserveInvalid: 'Formato no válido. Escribe un valor como 1gb o 512mb.',
+    reserveTooLarge: 'El tamaño supera la capacidad disponible del pendrive.',
+    reserveNone: 'No (0 MB)',
+    alignPrompt: '¿Alinear partición con 4KB? (Y/N) [Y]',
+    yes: 'Sí',
+    no: 'No',
+
+    sumDrive: 'Pendrive',
+    sumPartition: 'Tipo de partición',
+    sumFs: 'Formato de disco',
+    sumCluster: 'Tamaño de cluster',
+    sumReserve: 'Espacio reservado',
+    sumAlign: 'Alinear partición con 4KB',
+    startInstall: 'Instalar ahora',
+
+    confirm1: 'ATENCIÓN: Se borrarán TODOS los datos del pendrive seleccionado. ¿Continuar? (Y/N) [N]',
+    confirm2: 'SEGUNDA CONFIRMACIÓN: Esta operación destruirá todas las particiones existentes. ¿Estás seguro? (Y/N) [N]',
+    installCancelled: 'Instalación cancelada por el usuario.',
+    installRunning: 'Instalando Ventoy en',
+    installSuccess: '¡Ventoy se ha instalado correctamente en el pendrive!',
+    backendExecuted: 'Motor Ventoy nativo ejecutado',
+    continuePrompt: 'Pulsa Enter o el botón para volver al menú principal',
+    exitedTitle: 'Aplicación cerrada (código de salida 0)',
+    exitedBody: 'Has salido de Ventoy 2026 by CroketWorld.',
+    relaunchBtn: 'Ejecutar ventoy2026 de nuevo',
+
+    stageInit: 'Preparando motor nativo de Ventoy...',
+    stageUnmount: 'Desmontando volúmenes del pendrive...',
+    stagePartition: 'Creando tabla de particiones...',
+    stageFormat: 'Formateando partición principal...',
+    stageBoot: 'Escribiendo cargador GRUB2 y VTOYEFI...',
+    stageAlign: 'Verificando alineación 4KB y firma...',
+    stageSync: 'Sincronizando búfer de disco...',
+    stageDone: 'Operación completada'
+  },
+  en: {
+    appTitle: 'Ventoy 2026 by CroketWorld',
+    appUrl: 'https://croket.tech',
+    appSubtitle: 'Cross-platform Windows & Linux Console (.NET 11)',
+
+    navConsole: 'Console',
+    navCli: 'CLI Runner',
+    navSource: '.NET 11 Source',
+    navRoadmap: 'Roadmap',
+    restartConsole: 'Restart Console',
+
+    sidebarHostTitle: 'Simulated Host',
+    sidebarOsLabel: 'Operating System',
+    sidebarLangLabel: 'System Language',
+    sidebarDrivesTitle: 'Connected USB Drives',
+    sidebarAddDrive: 'Plug USB',
+    sidebarNoDrives: 'No USB drives connected',
+    sidebarToggleVentoy: 'Toggle Ventoy',
+    sidebarUnplug: 'Eject',
+    sidebarTip: 'Plug a USB drive while on Install Step 1 to test "Refresh list", or keep 2+ Ventoy drives connected to see "Update all".',
+
+    mainMenuHeader: 'MAIN MENU',
+    optInstall: 'Install',
+    optUpdate: 'Update',
+    optLanguage: 'Language',
+    optHelp: 'Help',
+    optExit: 'Exit',
+    promptSelect: 'Select an option',
+    backOption: 'Go back',
+    refreshList: 'Refresh USB drive list',
+    invalidOption: 'Invalid option. Please try again.',
+    installedTag: 'installed',
+    defaultTag: 'default',
+
+    langHeader: 'SELECT LANGUAGE',
+    langChanged: 'Language switched to English.',
+
+    helpHeader: 'USAGE GUIDE & CLI COMMANDS',
+    helpIntro: 'Ventoy 2026 by CroketWorld safely installs and updates Ventoy on Windows and Linux by delegating partitioning and GRUB2 injection to the native Ventoy engine.',
+    helpInteractive: 'INTERACTIVE MODE: Run ventoy2026 with no arguments to launch the step-by-step console wizard with colored progress bar and double confirmation.',
+    helpCommandsTitle: 'COMMAND-LINE ARGUMENTS:',
+
+    updateHeader: 'UPDATE VENTOY',
+    updateHint: 'Select the Ventoy-installed USB drive to update:',
+    updateAll: 'Update all',
+    updateNone: 'No USB drives with Ventoy installed are currently connected.',
+    updateRunning: 'Updating Ventoy on',
+    updateSuccess: 'Update completed safely. Existing ISO files remain untouched.',
+    updateAllSuccess: 'All connected Ventoy USB drives were updated successfully.',
+
+    step1Header: 'INSTALL VENTOY — STEP 1/7: SELECT USB DRIVE',
+    step2Header: 'INSTALL VENTOY — STEP 2/7: PARTITION STYLE',
+    step3Header: 'INSTALL VENTOY — STEP 3/7: FILESYSTEM FORMAT',
+    step4Header: 'INSTALL VENTOY — STEP 4/7: CLUSTER SIZE',
+    step5Header: 'INSTALL VENTOY — STEP 5/7: PRESERVE SPACE AT END OF DISK',
+    step6Header: 'INSTALL VENTOY — STEP 6/7: PARTITION ALIGNMENT',
+    step7Header: 'INSTALL VENTOY — STEP 7/7: SUMMARY & CONFIRMATION',
+
+    noDrivesFound: 'No connected USB flash drives detected.',
+    reservePrompt: 'Preserve some space at the end of the disk? (Y/N) [N]',
+    reserveSizePrompt: 'Enter size (e.g. 1gb, 512mb) or type 0 to go back',
+    reserveInvalid: 'Invalid format. Enter values like 1gb or 512mb.',
+    reserveTooLarge: 'Requested size exceeds available drive capacity.',
+    reserveNone: 'No (0 MB)',
+    alignPrompt: 'Align partition with 4KB? (Y/N) [Y]',
+    yes: 'Yes',
+    no: 'No',
+
+    sumDrive: 'USB Drive',
+    sumPartition: 'Partition style',
+    sumFs: 'Filesystem',
+    sumCluster: 'Cluster size',
+    sumReserve: 'Reserved end space',
+    sumAlign: 'Align partition with 4KB',
+    startInstall: 'Install now',
+
+    confirm1: 'WARNING: ALL data on the selected drive will be erased. Continue? (Y/N) [N]',
+    confirm2: 'DOUBLE CHECK: This action will destroy all existing partitions. Are you completely sure? (Y/N) [N]',
+    installCancelled: 'Installation cancelled by user.',
+    installRunning: 'Installing Ventoy on',
+    installSuccess: 'Ventoy was successfully installed on the USB drive!',
+    backendExecuted: 'Native Ventoy engine command',
+    continuePrompt: 'Press Enter or click below to return to the main menu',
+    exitedTitle: 'Process exited (exit code 0)',
+    exitedBody: 'You exited Ventoy 2026 by CroketWorld.',
+    relaunchBtn: 'Launch ventoy2026 again',
+
+    stageInit: 'Preparing native Ventoy backend...',
+    stageUnmount: 'Unmounting device volumes...',
+    stagePartition: 'Creating partition table...',
+    stageFormat: 'Formatting primary data partition...',
+    stageBoot: 'Writing GRUB2 bootloader and VTOYEFI...',
+    stageAlign: 'Verifying 4KB alignment and disk signature...',
+    stageSync: 'Syncing disk buffers...',
+    stageDone: 'Operation completed'
+  }
+};

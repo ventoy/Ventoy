@@ -793,7 +793,7 @@ grub_linux_load64 (grub_elf_t elf, const char *filename)
     if (err)
       return err;
     playground = get_virtual_current_address (ch);
-    //playground = 0xffffffff81ee0000; //½«ÄÚºËÖ±½Óloadµ½elfÍ·Ö¸¶¨ÄÚ´æ£¬¶ø·Çgrub·ÖÅäµÄ¿Õ¼ä
+    //playground = 0xffffffff81ee0000; //ï¿½ï¿½ï¿½Úºï¿½Ö±ï¿½ï¿½loadï¿½ï¿½elfÍ·Ö¸ï¿½ï¿½ï¿½Ú´æ£¬ï¿½ï¿½ï¿½ï¿½grubï¿½ï¿½ï¿½ï¿½Ä¿Õ¼ï¿½
     //playground = 0xffffffff80200000;
   }
 

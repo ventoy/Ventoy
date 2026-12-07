@@ -6,10 +6,10 @@ V2.6.9  - Added support for time & date handling.
 V2.6.8  - Fixed error with FSINFO sector write.
 V2.6.7  - Added fgets().
           Fixed C warnings, removed dependancy on some string.h functions.
-V2.6.6  – Massive read + write performance  improvements.
-V2.6.5  – Bug fixes for big endian systems.
-V2.6.4  – Further bug fixes and performance improvements for write operations.
-V2.6.3  – Peformance improvements, FAT16 formatting support. Various bug fixes.
+V2.6.6  ï¿½ Massive read + write performance  improvements.
+V2.6.5  ï¿½ Bug fixes for big endian systems.
+V2.6.4  ï¿½ Further bug fixes and performance improvements for write operations.
+V2.6.3  ï¿½ Peformance improvements, FAT16 formatting support. Various bug fixes.
 V2.6    - Basic support for FAT16 added (18-04-10).
 V2.5    - Code cleaned up. Many bugs fixed. Thread safety functions added.
 V2.x    - Write support added as well as better stdio like API.

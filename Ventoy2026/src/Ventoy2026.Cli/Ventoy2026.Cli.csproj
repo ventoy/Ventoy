@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>preview</LangVersion>
+    <AssemblyName>ventoy2026</AssemblyName>
+    <RootNamespace>Ventoy2026.Cli</RootNamespace>
+    <Product>Ventoy 2026 by CroketWorld</Product>
+    <Company>CroketWorld</Company>
+    <Version>1.0.0</Version>
+    <Authors>CroketWorld</Authors>
+    <Description>Ventoy 2026 interactive &amp; CLI console application (.NET 11, Windows &amp; Linux).</Description>
+    <ApplicationIcon>Assets\Logo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\Logo.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Logo.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Ventoy2026.Core\Ventoy2026.Core.csproj" />
+  </ItemGroup>
+
+</Project>

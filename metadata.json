@@ -1,0 +1,5 @@
+{
+  "name": "Ventoy 2026 by CroketWorld",
+  "description": "Cross-platform .NET 11 console remake of Ventoy (Windows & Linux) with interactive TUI wizard, CLI arguments, bilingual ES/EN UX, and live terminal preview.",
+  "requestFramePermissions": []
+}

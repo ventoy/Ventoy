@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.0.11001.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ventoy2026.Core", "src\Ventoy2026.Core\Ventoy2026.Core.csproj", "{A4B12F30-8E11-4C52-9B2E-10A001202601}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ventoy2026.Cli", "src\Ventoy2026.Cli\Ventoy2026.Cli.csproj", "{B7C24E91-3D22-4F61-8A3F-10A001202602}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A4B12F30-8E11-4C52-9B2E-10A001202601}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A4B12F30-8E11-4C52-9B2E-10A001202601}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A4B12F30-8E11-4C52-9B2E-10A001202601}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A4B12F30-8E11-4C52-9B2E-10A001202601}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7C24E91-3D22-4F61-8A3F-10A001202602}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7C24E91-3D22-4F61-8A3F-10A001202602}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7C24E91-3D22-4F61-8A3F-10A001202602}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7C24E91-3D22-4F61-8A3F-10A001202602}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
