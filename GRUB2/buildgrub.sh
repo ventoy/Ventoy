@@ -56,10 +56,11 @@ sh install.sh arm64
 
 
 #build for mips64el EFI
+echo '======== build grub2 for mips64el-efi ==============='
 #http://ftp.loongnix.org/os/loongnix-server/1.7/os/Source/SPackages/grub2-2.02-0.40.lns7.14.loongnix.src.rpm
 make distclean
 ./autogen.sh
-./configure  --prefix=/home/share/Ventoy/GRUB2/INSTALL/ \
+./configure  --prefix=$VT_GRUB_DIR/INSTALL/ \
 --target=mips64el --with-platform=efi \
 --host=x86_64-linux-gnu  \
 HOST_CC=x86_64-linux-gnu-gcc \
