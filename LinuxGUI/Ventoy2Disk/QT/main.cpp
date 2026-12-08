@@ -26,6 +26,8 @@ int main(int argc, char *argv[])
     int ret;
     long long size;
     QApplication a(argc, argv);
+    QApplication::setApplicationName("Ventoy");
+    QGuiApplication::setDesktopFileName("ventoy");
     Ventoy2DiskWindow w;
 
 #ifdef QT_CHECK_EUID
