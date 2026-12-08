@@ -111,6 +111,8 @@ int main(int argc, char *argv[])
     GError *error = NULL;
     struct stat logstat;
 
+    /* match ventoy.desktop so that the window gets the right icon (e.g. on Wayland) */
+    g_set_prgname("ventoy");
     gtk_init(&argc, &argv);
     
     if (geteuid() != 0)

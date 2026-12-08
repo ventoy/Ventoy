@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Ventoy
+GenericName=Bootable USB Creator
+GenericName[ru]=Создание загрузочных USB-накопителей
+Comment=Create a bootable USB drive for ISO/WIM/IMG/VHD(x)/EFI files
+Comment[ru]=Создать загрузочный USB-накопитель для файлов ISO/WIM/IMG/VHD(x)/EFI
+Keywords=usb;boot;bootable;iso;flash;drive;
+Keywords[ru]=usb;загрузочный;флешка;накопитель;образ;iso;
+# Packagers: point Exec at the installed VentoyGUI launcher for the target arch
+Exec=VentoyGUI.x86_64
+Icon=ventoy
+Terminal=false
+Categories=Utility;
