@@ -1064,6 +1064,12 @@ static int ventoy_api_clean(struct mg_connection *conn, VTOY_JSON *json)
         return 0;
     }
 
+    if (ventoy_disk_changed(disk))
+    {
+        ventoy_json_result(conn, VTOY_JSON_NOTFOUND_RET);
+        return 0;
+    }
+
     vlog("==================================\n");
     vlog("===== ventoy clean %s =====\n", disk->disk_path);
     vlog("==================================\n");
@@ -1164,6 +1170,12 @@ static int ventoy_api_install(struct mg_connection *conn, VTOY_JSON *json)
     if (access(path, F_OK) < 0)
     {
         vlog("File %s not exist anymore\n", path);
+        ventoy_json_result(conn, VTOY_JSON_NOTFOUND_RET);
+        return 0;
+    }
+
+    if (ventoy_disk_changed(disk))
+    {
         ventoy_json_result(conn, VTOY_JSON_NOTFOUND_RET);
         return 0;
     }
@@ -1292,6 +1304,12 @@ static int ventoy_api_update(struct mg_connection *conn, VTOY_JSON *json)
     if (access(path, F_OK) < 0)
     {
         vlog("File %s not exist anymore\n", path);
+        ventoy_json_result(conn, VTOY_JSON_NOTFOUND_RET);
+        return 0;
+    }
+
+    if (ventoy_disk_changed(disk))
+    {
         ventoy_json_result(conn, VTOY_JSON_NOTFOUND_RET);
         return 0;
     }
