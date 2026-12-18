@@ -694,6 +694,35 @@ static int ventoy_disk_sort(void)
     return 0;
 }
 
+/*
+ * The disk list is only refreshed on enumerate. If the user swaps the USB
+ * drive while the GUI is open, the new drive can get the same node (sdb)
+ * but a different size, and installing with the cached size puts part2
+ * past the end of the disk. Re-read sysfs and compare before writing.
+ */
+int ventoy_disk_changed(const ventoy_disk *cached)
+{
+    ventoy_disk now;
+
+    memset(&now, 0, sizeof(now));
+    if (ventoy_get_disk_info(cached->disk_name, &now) != 0)
+    {
+        vlog("disk %s info re-read failed\n", cached->disk_name);
+        return 1;
+    }
+
+    if (now.size_in_byte != cached->size_in_byte ||
+        strcmp(now.disk_model, cached->disk_model) != 0)
+    {
+        vlog("disk %s changed since enumerate: size %llu -> %llu model <%s> -> <%s>\n",
+             cached->disk_name, (_ull)cached->size_in_byte, (_ull)now.size_in_byte,
+             cached->disk_model, now.disk_model);
+        return 1;
+    }
+
+    return 0;
+}
+
 int ventoy_disk_enumerate_all(void)
 {
     int rc = 0;

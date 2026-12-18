@@ -138,6 +138,7 @@ typedef enum
 extern int g_disk_num;
 extern ventoy_disk *g_disk_list;
 int ventoy_disk_enumerate_all(void);
+int ventoy_disk_changed(const ventoy_disk *cached);
 int ventoy_disk_init(void);
 void ventoy_disk_exit(void);
 
