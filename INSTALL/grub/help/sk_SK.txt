@@ -1,5 +1,5 @@
  L - Výber jazyka
-F1 - Zobraziť pomocníka
+F1 - Zobraziť pomoc
 F2 - Prehľadávať a spúšťať súbory na lokálnom disku
 F3 - Prepínať medzi stromovým zobrazením a zoznamom
 F4 - Spustiť Windows/Linux z lokálneho disku
