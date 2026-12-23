@@ -1,0 +1,19 @@
+ L - Výber jazyka
+F1 - Zobraziť pomoc
+F2 - Prehľadávať a spúšťať súbory na lokálnom disku
+F3 - Prepínať medzi stromovým zobrazením a zoznamom
+F4 - Spustiť Windows/Linux z lokálneho disku
+F5 - Nástroje
+F6 - Načítať vlastné menu GRUB2
+F7 - Prepínať medzi grafickým a textovým režimom
+
+m/Ctrl+m - Kontrolné súčty obrazov (MD5/SHA-1/SHA-256/SHA-512)
+d/Ctrl+d - Režim Memdisk (iba pre malé obrazy WinPE/LiveCD ISO/IMG)
+w/Ctrl+w - Režim WIMBOOT (iba pre obrazy Windows/WinPE ISO)
+r/Ctrl+r - Režim GRUB2 (iba pre niektoré distribúcie Linuxu)
+i/Ctrl+i - Režim kompatibility (iba na ladenie)
+u/Ctrl+u - Načítať ovládač ISO EFI (iba na ladenie, oficiálne nepodporované)
+
+
+
+Stlačte ESC na návrat ......
