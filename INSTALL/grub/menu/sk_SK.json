@@ -1,8 +1,8 @@
 {
     "VTLANG_LANGUAGE_NAME": "Slovak (Slovenčina)",
 
-    "VTLANG_STR_HOTKEY_LIST": "L:Jazyk  F1:Pomocník  F2:Prehľadávať  F3:Zoznam  F4:Lokálny štart  F5:Nástroje  F6:Rozšírené menu",
-    "VTLANG_STR_HOTKEY_TREE": "L:Jazyk  F1:Pomocník  F2:Prehľadávať  F3:Strom  F4:Lokálny štart  F5:Nástroje  F6:Rozšírené menu",
+    "VTLANG_STR_HOTKEY_LIST": "L:Jazyk  F1:Pomoc  F2:Prehľadávať  F3:Zoznam  F4:Lokálny štart  F5:Nástroje  F6:Rozšírené menu",
+    "VTLANG_STR_HOTKEY_TREE": "L:Jazyk  F1:Pomoc  F2:Prehľadávať  F3:Strom  F4:Lokálny štart  F5:Nástroje  F6:Rozšírené menu",
     "VTLANG_RETURN_PREVIOUS": "Späť do predchádzajúceho menu [Esc]",
     "VTLANG_RETURN_PRV_NOESC": "Späť do predchádzajúceho menu",
 
@@ -33,7 +33,7 @@
     "VTLANG_POWER_HALT": "Vypnúť",
     "VTLANG_POWER_BOOT_EFIFW": "Reštartovať do nastavení UEFI",
 
-    "VTLANG_KEYBRD_LAYOUT": "Rozloženia klávesnice",
+    "VTLANG_KEYBRD_LAYOUT": "Rozloženie klávesnice",
     "VTLANG_HWINFO": "Informácie o hardvéri",
 
     "VTLANG_RESOLUTION_CFG": "Nastavenie rozlíšenia",
@@ -90,7 +90,7 @@
     "VTLANG_SECONDARY_BOOT_MENU": "Zobraziť sekundárne bootovacie menu",
     "VTLANG_WIN_UEFI_RES_LOCK": "Uzamknúť rozlíšenie pri UEFI štarte Windows/WinPE",
     "VTLANG_UEFI_RES_LOCK_NONE": "Bez obmedzenia",
-    "VTLANG_UEFI_RES_LOCK_MAX": "Najvyššie",
+    "VTLANG_UEFI_RES_LOCK_MAX": "Najvyššie rozlíšenie",
     "VTLANG_UEFI_RES_LOCK_1024_768": "Pevné 1024 x 768",
     "VTLANG_UEFI_RES_LOCK_BE1024_768": "Najmenej 1024 x 768",
 
