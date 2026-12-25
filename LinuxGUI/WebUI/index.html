@@ -168,6 +168,84 @@
         text-shadow: 0 0 0 #555;
     }
     
+    html[dir="rtl"] .nav-tabs {
+        margin-left: 0;
+        margin-right: 5px;
+    }
+    html[dir="rtl"] .nav-tabs > li {
+        float: right;
+    }
+    html[dir="rtl"] .dropdown-menu {
+        left: auto;
+        right: 0;
+        text-align: right;
+    }
+    html[dir="rtl"] .dropdown-menu.pull-left {
+        left: auto;
+        right: 0;
+    }
+    html[dir="rtl"] ul#vtoy_language_dropbox {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+    html[dir="rtl"] .dropdown-submenu > .dropdown-menu {
+        left: auto;
+        right: 100%;
+        margin-left: 0;
+        margin-right: -1px;
+        border-radius: 6px 0 6px 6px;
+    }
+    html[dir="rtl"] .dropdown-submenu > a:after {
+        float: left;
+        border-width: 5px 5px 5px 0;
+        border-left-color: transparent;
+        border-right-color: #ccc;
+        margin-right: 0;
+        margin-left: -10px;
+    }
+    html[dir="rtl"] .dropdown-submenu:hover > a:after {
+        border-right-color: #fff;
+    }
+    html[dir="rtl"] select.vtoyselect,
+    html[dir="rtl"] select.vtoyselect2 {
+        background-position: 7px 50%;
+        padding-left: 0;
+        padding-right: 15px;
+    }
+    html[dir="rtl"] #vtoy_dev_list,
+    html[dir="rtl"] #vtoy_preserve_space {
+        direction: ltr;
+        text-align: left;
+    }
+    html[dir="rtl"] #vtoy_dev_list {
+        background-position: calc(100% - 7px) 50%;
+        padding-left: 15px;
+        padding-right: 0;
+    }
+    html[dir="rtl"] span.vtoy_ver,
+    html[dir="rtl"] span.vtoy_part {
+        direction: ltr;
+        text-align: center;
+    }
+    html[dir="rtl"] .modal-header .close {
+        float: left;
+    }
+    html[dir="rtl"] .modal-footer {
+        text-align: left;
+    }
+    html[dir="rtl"] .checkbox input[type="checkbox"] {
+        margin-left: 0;
+        margin-right: -20px;
+    }
+    html[dir="rtl"] .checkbox label {
+        padding-left: 0;
+        padding-right: 20px;
+    }
+    html[dir="rtl"] #VtoyBtnInstall,
+    html[dir="rtl"] #VtoyBtnUpdate {
+        margin-left: 0 !important;
+        margin-right: 70px;
+    }
     </style>
 </head>
 
@@ -370,6 +448,17 @@
         }
     }
 
+    var vtoy_rtl_languages = ['Arabic', 'Urdu', 'Persian', 'Hebrew'];
+
+    function is_rtl_language(langName) {
+        for (var i = 0; i < vtoy_rtl_languages.length; i++) {
+            if (langName.indexOf(vtoy_rtl_languages[i]) === 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     function update_language(lastIndex, newIndex) {
         if (lastIndex >= 0) {
             $('span#vtoy_check_' + lastIndex).css("visibility","hidden");
@@ -377,6 +466,12 @@
         $('span#vtoy_check_' + newIndex).css("visibility","visible");
         
         vtoy_cur_lang_index = newIndex;
+
+        if (is_rtl_language(vtoy_cur_language.name)) {
+            document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+            document.documentElement.setAttribute('dir', 'ltr');
+        }
         
         $('a#vtoy_option').html(vtoy_cur_language.STR_MENU_OPTION + ' <span class="caret"></span>');
         $('h3#vtoy_local_ver_title').text(vtoy_cur_language.STR_LOCAL_VER);
@@ -386,9 +481,9 @@
         if ($('#vtoy_preserve_space_checkbox').is(':checked')) {
             var valx = $('#vtoy_preserve_space').val();
             if ($('#vtoy_space_unit_dropbox').val() > 0) {
-                $('span#vtoy_dev_title').text(vtoy_cur_language.STR_DEVICE + ' [ -' + valx + 'MB ]');
+                $('span#vtoy_dev_title').text(vtoy_cur_language.STR_DEVICE + ' ').append($('<span dir="ltr"></span>').text('[ -' + valx + 'MB ]'));
             } else {
-                $('span#vtoy_dev_title').text(vtoy_cur_language.STR_DEVICE + ' [ -' + valx + 'GB ]');
+                $('span#vtoy_dev_title').text(vtoy_cur_language.STR_DEVICE + ' ').append($('<span dir="ltr"></span>').text('[ -' + valx + 'GB ]'));
             }
         } else {
             $('span#vtoy_dev_title').text(vtoy_cur_language.STR_DEVICE);
@@ -551,9 +646,9 @@
             }
             
             if ($('#vtoy_space_unit_dropbox').val() > 0) {
-                $('span#vtoy_dev_title').text(vtoy_cur_language.STR_DEVICE + ' [ -' + valx + 'MB ]');
+                $('span#vtoy_dev_title').text(vtoy_cur_language.STR_DEVICE + ' ').append($('<span dir="ltr"></span>').text('[ -' + valx + 'MB ]'));
             } else {
-                $('span#vtoy_dev_title').text(vtoy_cur_language.STR_DEVICE + ' [ -' + valx + 'GB ]');
+                $('span#vtoy_dev_title').text(vtoy_cur_language.STR_DEVICE + ' ').append($('<span dir="ltr"></span>').text('[ -' + valx + 'GB ]'));
             }
         } else {
             $('span#vtoy_dev_title').text(vtoy_cur_language.STR_DEVICE);
@@ -664,7 +759,8 @@
             var idx = status.indexOf('- ');
             
             if (idx >= 0) {
-                $('span#vtoy_status_title').text(status.substr(0, idx + 2) + per);
+                var dispPer = is_rtl_language(vtoy_cur_language.name) ? ('\u2066' + per + '\u2069') : per;
+                $('span#vtoy_status_title').text(status.substr(0, idx + 2) + dispPer);
             }
         }
     }
@@ -805,7 +901,7 @@
         }
         
         var curDev = vtoy_cur_dev_list[index];
-        model = curDev.name + '&nbsp;&nbsp;[' + curDev.size + ']&nbsp;&nbsp;' + curDev.model + '<br/>';        
+        model = '<span dir="ltr" style="display:inline-block;">' + curDev.name + '&nbsp;&nbsp;[' + curDev.size + ']&nbsp;&nbsp;' + curDev.model + '</span><br/>';        
         var msgstrex1 = '<span style="font-size:14px; font-weight:bold;"> ' + model + msgstr1 + '</span>';
         var msgstrex2 = '<span style="font-size:14px; font-weight:bold; color:#f39c12;"> ' + model + msgstr2 + '</span>';
         
@@ -865,7 +961,7 @@
         }
         
         var curDev = vtoy_cur_dev_list[index];
-        model = curDev.name + '&nbsp;&nbsp;[' + curDev.size + ']&nbsp;&nbsp;' + curDev.model + '<br/>';        
+        model = '<span dir="ltr" style="display:inline-block;">' + curDev.name + '&nbsp;&nbsp;[' + curDev.size + ']&nbsp;&nbsp;' + curDev.model + '</span><br/>';        
         var msgstrex1 = '<span style="font-size:14px; font-weight:bold;"> ' + model + msgstr1 + '</span>';
         
         Modal.confirm({title:titlestr, msg:msgstrex1, btnok:vtoy_cur_language.STR_BTN_OK, btncl:vtoy_cur_language.STR_BTN_CANCEL }).on(function(e) {
@@ -892,7 +988,7 @@
         }
         
         var curDev = vtoy_cur_dev_list[index];
-        model = curDev.name + '&nbsp;&nbsp;[' + curDev.size + ']&nbsp;&nbsp;' + curDev.model + '<br/>';        
+        model = '<span dir="ltr" style="display:inline-block;">' + curDev.name + '&nbsp;&nbsp;[' + curDev.size + ']&nbsp;&nbsp;' + curDev.model + '</span><br/>';        
         var msgstrex1 = '<span style="font-size:14px; font-weight:bold;"> ' + model + msgstr1 + '</span>';
         var msgstrex2 = '<span style="font-size:14px; font-weight:bold; color:#f39c12;"> ' + model + msgstr2 + '</span>';
         
