@@ -1,0 +1,98 @@
+{
+    "VTLANG_LANGUAGE_NAME": "Urdu (اردو)",
+    
+    "VTLANG_STR_HOTKEY_LIST": "L:زبان  F1:مدد  F2:براؤز  F3:فہرست  F4:لوکل بوٹ  F5:ٹولز  F6:اضافی مینو",
+    "VTLANG_STR_HOTKEY_TREE": "L:زبان  F1:مدد  F2:براؤز  F3:ٹری ویو  F4:لوکل بوٹ  F5:ٹولز  F6:اضافی مینو",
+    "VTLANG_RETURN_PREVIOUS": "پچھلے مینو پر واپس جائیں [Esc]",
+    "VTLANG_RETURN_PRV_NOESC": "پچھلے مینو پر واپس جائیں",
+    
+    "VTLANG_MENU_LANG": "مینو کی زبان منتخب کریں",
+    
+    "VTLANG_LB_SBOOT_WINDOWS": "Windows تلاش اور بوٹ کریں",
+    "VTLANG_LB_SBOOT_G4D": "Grub4dos تلاش اور بوٹ کریں",
+    "VTLANG_LB_SBOOT_HDD1": "پہلی لوکل ڈسک بوٹ کریں",
+    "VTLANG_LB_SBOOT_HDD2": "دوسری لوکل ڈسک بوٹ کریں",
+    "VTLANG_LB_SBOOT_HDD3": "تیسری لوکل ڈسک بوٹ کریں",
+    "VTLANG_LB_SBOOT_X64EFI": "BOOTX64.EFI تلاش اور بوٹ کریں",
+    "VTLANG_LB_SBOOT_IA32EFI": "BOOTIA32.EFI تلاش اور بوٹ کریں",
+    "VTLANG_LB_SBOOT_AA64EFI": "BOOTAA64.EFI تلاش اور بوٹ کریں",
+    "VTLANG_LB_SBOOT_XORBOOT": "xorboot تلاش اور بوٹ کریں",
+    
+    "VTLANG_FILE_CHKSUM": "فائل چیک سم",
+    "VTLANG_CHKSUM_MD5_CALC": "md5sum کا حساب لگائیں",
+    "VTLANG_CHKSUM_SHA1_CALC": "sha1sum کا حساب لگائیں",
+    "VTLANG_CHKSUM_SHA256_CALC": "sha256sum کا حساب لگائیں",
+    "VTLANG_CHKSUM_SHA512_CALC": "sha512sum کا حساب لگائیں",
+    "VTLANG_CHKSUM_MD5_CALC_CHK": "md5sum کا حساب لگائیں اور جانچیں",
+    "VTLANG_CHKSUM_SHA1_CALC_CHK": "sha1sum کا حساب لگائیں اور جانچیں",
+    "VTLANG_CHKSUM_SHA256_CALC_CHK": "sha256sum کا حساب لگائیں اور جانچیں",
+    "VTLANG_CHKSUM_SHA512_CALC_CHK": "sha512sum کا حساب لگائیں اور جانچیں",
+    
+    "VTLANG_POWER": "پاور",
+    "VTLANG_POWER_REBOOT": "دوبارہ شروع کریں",
+    "VTLANG_POWER_HALT": "بند کریں",
+    "VTLANG_POWER_BOOT_EFIFW": "EFI سیٹ اپ میں دوبارہ شروع کریں",
+    
+    "VTLANG_KEYBRD_LAYOUT": "کی بورڈ لے آؤٹ",
+    "VTLANG_HWINFO": "ہارڈ ویئر کی معلومات",
+    
+    "VTLANG_RESOLUTION_CFG": "ریزولوشن کنفیگریشن",
+    "VTLANG_SCREEN_MODE": "اسکرین ڈسپلے موڈ",
+    "VTLANG_SCREEN_TEXT_MODE": "لازمی ٹیکسٹ موڈ",
+    "VTLANG_SCREEN_GUI_MODE": "لازمی گرافکس موڈ",
+    
+    "VTLANG_THEME_SELECT": "تھیم منتخب کریں",
+    
+    "VTLANG_UEFI_UTIL": "Ventoy UEFI یوٹیلیٹیز",
+    "VTLANG_UTIL_SHOW_EFI_DRV": "EFI ڈرائیورز دکھائیں",
+    "VTLANG_UTIL_FIX_BLINIT_FAIL": "Windows BlinitializeLibrary کی خرابی درست کریں",
+    
+    "VTLANG_JSON_CHK_JSON": "پلگ ان json کنفیگریشن چیک کریں (ventoy.json)",
+    "VTLANG_JSON_CHK_CONTROL": "گلوبل کنٹرول پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_THEME": "تھیم پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_AUTOINS": "آٹو انسٹال پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_PERSIST": "پرسسٹینس پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_MENU_ALIAS": "مینو ایلیس پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_MENU_TIP": "مینو ٹپ پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_MENU_CLASS": "مینو کلاس پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_INJECTION": "انجیکشن پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_AUTO_MEMDISK": "آٹو memdisk پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_IMG_LIST": "ایمیج لسٹ پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_IMG_BLIST": "ایمیج بلیک لسٹ پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_CONF_REPLACE": "بوٹ کنفیگریشن تبدیلی پلگ ان چیک کریں",
+    "VTLANG_JSON_CHK_DUD": "dud پلگ ان کنفیگریشن چیک کریں",
+    "VTLANG_JSON_CHK_PASSWORD": "پاس ورڈ پلگ ان کنفیگریشن چیک کریں",
+    
+    "VTLANG_NORMAL_MODE": "عام موڈ میں بوٹ کریں",
+    "VTLANG_WIMBOOT_MODE": "wimboot موڈ میں بوٹ کریں",
+    "VTLANG_GRUB2_MODE": "grub2 موڈ میں بوٹ کریں",
+    "VTLANG_MEMDISK_MODE": "memdisk موڈ میں بوٹ کریں",
+    
+    "VTLANG_RET_TO_LISTVIEW": "ListView پر واپس جائیں",
+    "VTLANG_RET_TO_TREEVIEW": "TreeView پر واپس جائیں",
+    
+    "VTLANG_NO_AUTOINS_SCRIPT": "آٹو انسٹالیشن ٹیمپلیٹ کے بغیر بوٹ کریں",
+    "VTLANG_AUTOINS_USE": "اس کے ساتھ بوٹ کریں:",
+    
+    "VTLANG_NO_PERSIST": "پرسسٹینس کے بغیر بوٹ کریں",
+    "VTLANG_PERSIST_USE": "اس کے ساتھ بوٹ کریں:",
+    
+    "VTLANG_BROWER_RETURN": "واپس",
+    
+    "VTLANG_ENTER_EXIT": "باہر نکلنے کے لیے Enter دبائیں",
+    "VTLANG_ENTER_REBOOT": "دوبارہ شروع کرنے کے لیے Enter دبائیں",
+    "VTLANG_ENTER_CONTINUE": "جاری رکھنے کے لیے Enter دبائیں",
+    
+    "VTLANG_CTRL_TEMP_SET": "عارضی کنٹرول ترتیبات",
+    "VTLANG_WIN11_BYPASS_CHECK": "Windows 11 انسٹال کرتے وقت CPU/TPM/SecureBoot جانچ بائی پاس کریں",
+    "VTLANG_WIN11_BYPASS_NRO": "Windows 11 انسٹال کرتے وقت آن لائن اکاؤنٹ کی شرط بائی پاس کریں",
+    "VTLANG_LINUX_REMOUNT": "Linux بوٹ ہونے کے بعد Ventoy پارٹیشن ماؤنٹ کریں",
+    "VTLANG_SECONDARY_BOOT_MENU": "ثانوی بوٹ مینو دکھائیں",
+    "VTLANG_WIN_UEFI_RES_LOCK": "Windows/WinPE کو UEFI بوٹ کرتے وقت ریزولوشن لاک کریں",
+    "VTLANG_UEFI_RES_LOCK_NONE": "کوئی نہیں",
+    "VTLANG_UEFI_RES_LOCK_MAX": "زیادہ سے زیادہ",
+    "VTLANG_UEFI_RES_LOCK_1024_768": "مقررہ 1024x768",
+    "VTLANG_UEFI_RES_LOCK_BE1024_768": "کم از کم 1024x768",
+    
+    "MENU_STR_XXX": ""
+}
