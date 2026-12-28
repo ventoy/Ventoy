@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Ventoy
+GenericName=Bootable USB Creator
+Comment=Create a USB drive that boots ISO files
+Exec=ventoy
+Icon=net.ventoy.VentoyGUI
+Terminal=false
+Categories=System;
+Keywords=USB;ISO;boot;multiboot;

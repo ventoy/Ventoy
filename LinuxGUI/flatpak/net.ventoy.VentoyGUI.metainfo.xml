@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>net.ventoy.VentoyGUI</id>
+  <name>Ventoy</name>
+  <summary>Create a USB drive that boots ISO files</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="net.ventoy">
+    <name>longpanda</name>
+  </developer>
+  <description>
+    <p>Ventoy puts a boot menu on a USB drive. After that you just copy ISO, WIM, IMG, VHD(x) or EFI files to the drive and choose which one to boot. You don't have to format the drive again for each of them.</p>
+    <p>This app installs Ventoy on a drive and updates it. Installing erases the whole drive. Updating keeps your files.</p>
+  </description>
+  <launchable type="desktop-id">net.ventoy.VentoyGUI.desktop</launchable>
+  <url type="homepage">https://www.ventoy.net/</url>
+  <url type="bugtracker">https://github.com/ventoy/Ventoy/issues</url>
+  <url type="vcs-browser">https://github.com/ventoy/Ventoy</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://www.ventoy.net/static/img/gtk_en.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.1.19" date="2026-12-04">
+      <url>https://github.com/ventoy/Ventoy/releases/tag/v1.1.19</url>
+    </release>
+  </releases>
+</component>
