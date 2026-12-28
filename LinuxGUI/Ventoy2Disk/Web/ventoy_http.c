@@ -945,12 +945,12 @@ static void * ventoy_install_thread(void *data)
     g_current_progress = PT_SYNC_DATA1;
     vlog("fsync data1...\n");
     fsync(fd);
-    vtoy_safe_close_fd(fd);
+    ventoy_disk_release(fd);
 
     /* reopen for check part2 data */
     vlog("Checking part2 efi data %s ...\n", disk->disk_path);
     g_current_progress = PT_CHECK_PART2;
-    fd = open(disk->disk_path, O_RDONLY | O_BINARY);
+    fd = ventoy_disk_reopen(fd, disk->disk_path, O_RDONLY | O_BINARY);
     if (fd < 0)
     {
         vlog("failed to open %s for check fd:%d err:%d\n", disk->disk_path, fd, errno);
@@ -967,13 +967,13 @@ static void * ventoy_install_thread(void *data)
         goto err;
     }
 
-    vtoy_safe_close_fd(fd);
+    ventoy_disk_release(fd);
     
     /* reopen for write part table */
     g_current_progress = PT_WRITE_PART_TABLE;
     vlog("Writting Partition Table style:%d...\n", thread->partstyle);
 
-    fd = open(disk->disk_path, O_RDWR | O_BINARY);
+    fd = ventoy_disk_reopen(fd, disk->disk_path, O_RDWR | O_BINARY);
     if (fd < 0)
     {
         vlog("failed to open %s for part table fd:%d err:%d\n", disk->disk_path, fd, errno);
@@ -1085,7 +1085,7 @@ static int ventoy_api_clean(struct mg_connection *conn, VTOY_JSON *json)
         vlog("disk is not mounted now, we can do the clean ...\n");
     }
 
-    fd = open(disk->disk_path, O_RDWR | O_BINARY);
+    fd = ventoy_disk_open(disk->disk_path, O_RDWR | O_BINARY);
     if (fd < 0)
     {
         vlog("failed to open %s fd:%d err:%d\n", disk->disk_path, fd, errno);
@@ -1204,7 +1204,7 @@ static int ventoy_api_install(struct mg_connection *conn, VTOY_JSON *json)
         vlog("disk is not mounted now, we can do the install ...\n");
     }
 
-    fd = open(disk->disk_path, O_RDWR | O_BINARY);
+    fd = ventoy_disk_open(disk->disk_path, O_RDWR | O_BINARY);
     if (fd < 0)
     {
         vlog("failed to open %s fd:%d err:%d\n", disk->disk_path, fd, errno);
@@ -1324,7 +1324,7 @@ static int ventoy_api_update(struct mg_connection *conn, VTOY_JSON *json)
         vlog("disk is not mounted now, we can do the update ...\n");
     }
 
-    fd = open(disk->disk_path, O_RDWR | O_BINARY);
+    fd = ventoy_disk_open(disk->disk_path, O_RDWR | O_BINARY);
     if (fd < 0)
     {
         vlog("failed to open %s fd:%d err:%d\n", disk->disk_path, fd, errno);

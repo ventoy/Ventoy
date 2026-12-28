@@ -260,6 +260,7 @@ static int ventoy_is_possible_blkdev(const char *name)
     return 1;
 }
 
+#ifndef VTOY_UDISKS2
 int ventoy_is_disk_4k_native(const char *disk)
 {
     int fd;
@@ -286,6 +287,7 @@ int ventoy_is_disk_4k_native(const char *disk)
     vdebug("is 4k native disk <%s> <%d>\n", disk, rc);    
     return rc;
 }
+#endif
 
 uint64_t ventoy_get_disk_size_in_byte(const char *disk)
 {
@@ -460,7 +462,7 @@ int ventoy_get_vtoy_data(ventoy_disk *info, int *ppartstyle)
         return 1;
     }
 
-    fd = open(info->disk_path, O_RDONLY | O_BINARY);
+    fd = ventoy_disk_open(info->disk_path, O_RDONLY | O_BINARY);
     if (fd < 0)
     {
         vdebug("failed to open %s %d\n", info->disk_path, errno);
