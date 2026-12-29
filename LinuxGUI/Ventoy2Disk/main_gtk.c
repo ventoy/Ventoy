@@ -113,12 +113,14 @@ int main(int argc, char *argv[])
 
     gtk_init(&argc, &argv);
     
+#ifndef VTOY_UDISKS2
     if (geteuid() != 0)
     {
         early_msgbox(GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, 
                      "Ventoy2Disk permission denied!\r\nPlease run with root privileges.");
         return EACCES;
     }
+#endif
 
     if (access("./boot/boot.img", F_OK) == -1)
     {
@@ -174,6 +176,14 @@ int main(int argc, char *argv[])
     ventoy_disk_init();
 
     ventoy_http_init();
+
+#ifdef VTOY_UDISKS2
+    /* internal disks are only read when they are shown, which is not known before the config is loaded */
+    if (ventoy_code_get_cur_show_all())
+    {
+        ventoy_code_refresh_device();
+    }
+#endif
 
     pBuilder = gtk_builder_new();
     if (!pBuilder)

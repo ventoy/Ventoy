@@ -432,6 +432,9 @@ void on_show_all_toggled(GtkMenuItem *menuItem, gpointer data)
     int show_all = ventoy_code_get_cur_show_all();
     
     ventoy_code_set_cur_show_all(1 - show_all);
+#ifdef VTOY_UDISKS2
+    ventoy_code_refresh_device();
+#endif
     fill_dev_list(NULL);
 }
 

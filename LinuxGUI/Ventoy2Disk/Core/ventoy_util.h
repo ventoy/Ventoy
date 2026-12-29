@@ -33,6 +33,18 @@ extern char g_ini_file[PATH_MAX];
     }\
 }
 
+#ifdef VTOY_UDISKS2
+/* Run as a normal user and access the disks through UDisks2, see UDisks2/ventoy_udisks2.c */
+int ventoy_disk_open(const char *devpath, int flags);
+int ventoy_disk_reopen(int fd, const char *devpath, int flags);
+int ventoy_is_disk_4k_native(const char *disk);
+#define ventoy_disk_release(fd) /* keep it open for ventoy_disk_reopen */
+#else
+#define ventoy_disk_open(devpath, flags)        open(devpath, flags)
+#define ventoy_disk_reopen(fd, devpath, flags)  open(devpath, flags)
+#define ventoy_disk_release(fd)                 vtoy_safe_close_fd(fd)
+#endif
+
 extern uint8_t g_mbr_template[512];
 void ventoy_gen_preudo_uuid(void *uuid);
 int ventoy_get_disk_part_name(const char *dev, int part, char *partbuf, int bufsize);

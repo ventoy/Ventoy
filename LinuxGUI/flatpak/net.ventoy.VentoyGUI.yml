@@ -1,0 +1,75 @@
+id: net.ventoy.VentoyGUI
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: ventoy
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  # UDisks2 opens and unmounts the disks, the app has no direct access to them
+  - --system-talk-name=org.freedesktop.UDisks2
+
+modules:
+  - name: ventoy
+    buildsystem: simple
+    build-commands:
+      # the options are the ones from build_gtk.sh, plus VTOY_UDISKS2
+      - >-
+        gcc -std=gnu99 -D_FILE_OFFSET_BITS=64 -O2 -DLINUX -DNDEBUG
+        -DNO_CGI -DNO_CACHING -DNO_SSL -DSQLITE_DISABLE_LFS -DSSL_ALREADY_INITIALIZED -DUSE_STACK_SIZE=102400
+        -I Ventoy2Disk/Lib/libhttp/include
+        -c Ventoy2Disk/Lib/libhttp/include/civetweb.c -o civetweb.o
+      - >-
+        gcc -std=gnu99 -D_FILE_OFFSET_BITS=64 -O2 -Wall -Wno-unused-function -DSTATIC=static -DINIT= -DVTOY_UDISKS2
+        -I Ventoy2Disk -I Ventoy2Disk/Core -I Ventoy2Disk/Web -I Ventoy2Disk/GTK -I Ventoy2Disk/Include
+        -I Ventoy2Disk/Lib/libhttp/include
+        -I Ventoy2Disk/Lib/xz-embedded/linux/include
+        -I Ventoy2Disk/Lib/xz-embedded/linux/include/linux
+        -I Ventoy2Disk/Lib/xz-embedded/userspace
+        -I Ventoy2Disk/Lib/exfat/src/libexfat
+        -I Ventoy2Disk/Lib/exfat/src/mkfs
+        -I Ventoy2Disk/Lib/fat_io_lib
+        Ventoy2Disk/main_gtk.c
+        Ventoy2Disk/Core/*.c Ventoy2Disk/Web/*.c Ventoy2Disk/GTK/*.c Ventoy2Disk/UDisks2/*.c
+        Ventoy2Disk/Lib/xz-embedded/linux/lib/decompress_unxz.c
+        Ventoy2Disk/Lib/exfat/src/libexfat/*.c Ventoy2Disk/Lib/exfat/src/mkfs/*.c
+        Ventoy2Disk/Lib/fat_io_lib/*.c
+        civetweb.o $(pkg-config --cflags --libs gtk+-3.0 gio-unix-2.0) -lpthread
+        -o net.ventoy.VentoyGUI
+      # the program has the name of the app id, so that the desktop can find its icon
+      - install -Dm755 -t /app/bin net.ventoy.VentoyGUI
+      - install -Dm755 flatpak/ventoy.sh /app/bin/ventoy
+      - install -Dm644 -t /app/share/ventoy/boot release/boot/boot.img release/boot/core.img.xz
+      - install -Dm644 -t /app/share/ventoy/ventoy release/ventoy/ventoy.disk.img.xz release/ventoy/version
+      - install -Dm644 -t /app/share/ventoy/tool VentoyGTK.glade languages.json
+      - install -Dm644 -t /app/share/applications flatpak/net.ventoy.VentoyGUI.desktop
+      - install -Dm644 -t /app/share/metainfo flatpak/net.ventoy.VentoyGUI.metainfo.xml
+      - install -Dm644 -t /app/share/licenses/net.ventoy.VentoyGUI COPYING License/*
+      - |
+        for size in 16 32 48 64 72 128 256 512; do
+          install -Dm644 ICON/logo_$size.png /app/share/icons/hicolor/${size}x${size}/apps/net.ventoy.VentoyGUI.png
+        done
+    sources:
+      - type: dir
+        path: ..
+      - type: file
+        path: ../../INSTALL/tool/VentoyGTK.glade
+      - type: file
+        path: ../../LANGUAGES/languages.json
+      - type: dir
+        path: ../../ICON
+        dest: ICON
+      - type: dir
+        path: ../../License
+        dest: License
+      - type: file
+        path: ../../COPYING
+      # Boot files that get written to the USB disk. They come from the release because they
+      # are signed for Secure Boot, and they never run on the computer that creates the disk.
+      - type: archive
+        url: https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz
+        sha256: 7eaa775fc5ecaef75ee81b5f0e98c976560db8e1d4032190ea8d70144da1e4a9
+        strip-components: 2
+        dest: release

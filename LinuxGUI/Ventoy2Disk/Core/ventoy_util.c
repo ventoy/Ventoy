@@ -135,6 +135,7 @@ int ventoy_get_sys_file_line(char *buffer, int buflen, const char *fmt, ...)
     }
 }
 
+#ifndef VTOY_UDISKS2
 int ventoy_is_disk_mounted(const char *devpath)
 {
     int len;
@@ -239,6 +240,7 @@ int ventoy_try_umount_disk(const char *devpath)
     fclose(fp);
     return 0;
 }
+#endif
 
 int ventoy_read_file_to_buf(const char *FileName, int ExtLen, void **Bufer, int *BufLen)
 {
