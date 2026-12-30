@@ -82,7 +82,7 @@ chmod +x -R ./tool/$TOOLDIR
 
 
 if [ -f /bin/bash ]; then
-    /bin/bash ./tool/VentoyWorker.sh $*
+    /bin/bash ./tool/VentoyWorker.sh "$@"
 else
-    ash ./tool/VentoyWorker.sh $*
+    ash ./tool/VentoyWorker.sh "$@"
 fi
